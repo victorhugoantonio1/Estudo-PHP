@@ -1,0 +1,341 @@
+@charset "UTF-8";
+
+/* =========================================================
+   VARIÁVEIS — mude as cores aqui e o site inteiro acompanha
+   ========================================================= */
+:root {
+    --cor-primaria: #6c5ce7;
+    --cor-primaria-escura: #4b3bc4;
+    --cor-primaria-clara: #a29bfe;
+    --cor-destaque: #00d2a8;
+    --cor-alerta: #ff9f43;
+
+    --fundo-1: #0f0c29;
+    --fundo-2: #302b63;
+    --fundo-3: #24243e;
+
+    --texto: #2d2a45;
+    --texto-suave: #6b6890;
+    --card: #ffffff;
+    --borda: rgba(108, 92, 231, 0.18);
+
+    --raio: 16px;
+    --raio-pequeno: 10px;
+    --sombra: 0 20px 45px rgba(8, 6, 30, 0.45);
+    --transicao: 0.25s ease;
+}
+
+* {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ELEMENTOS DA INTERFACE
+   ========================================================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px 0;
+    color: var(--texto);
+
+    background-color: var(--fundo-1);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(108, 92, 231, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 210, 168, 0.18), transparent 40%),
+        linear-gradient(160deg, var(--fundo-1), var(--fundo-2) 55%, var(--fundo-3));
+    background-attachment: fixed;
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+header, main, section, article {
+    width: 100%;
+    max-width: 700px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+header > h1 {
+    color: #fff;
+    font-size: 2.2em;
+    line-height: 1.25;
+    margin: 0 0 20px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 20px rgba(108, 92, 231, 0.6);
+}
+
+main, section, article {
+    background-color: var(--card);
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: var(--raio);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: var(--sombra);
+    animation: surgir 0.45s ease both;
+}
+
+main h1 {
+    color: var(--cor-primaria-escura);
+    margin-top: 0;
+}
+
+footer {
+    display: block;
+    width: 100vw;
+    margin-top: auto;
+    padding: 14px;
+    text-align: center;
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(15, 12, 41, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+}
+
+p {
+    text-align: justify;
+    line-height: 1.6em;
+}
+
+strong {
+    color: var(--cor-primaria-escura);
+}
+
+em {
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+
+h2, h3, h4 {
+    color: var(--cor-primaria-escura);
+    margin: 0 0 12px 0;
+}
+
+a {
+    color: var(--cor-primaria-escura);
+    background-color: rgba(108, 92, 231, 0.08);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+a:hover {
+    background-color: rgba(108, 92, 231, 0.16);
+    border-bottom-color: var(--cor-primaria);
+}
+
+/* =========================================================
+   TABELAS E LISTAS
+   ========================================================= */
+
+table {
+    min-width: 400px;
+    border-spacing: 0;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+    overflow: hidden;
+    margin: 14px auto;
+}
+
+table th {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+table td {
+    padding: 10px 12px;
+}
+
+table tr {
+    background-color: rgba(108, 92, 231, 0.04);
+    transition: background-color var(--transicao);
+}
+
+table tr:nth-child(odd) {
+    background-color: rgba(108, 92, 231, 0.12);
+}
+
+table tr:hover {
+    background-color: rgba(0, 210, 168, 0.15);
+}
+
+table.divisao {
+    border: 1px solid #fff;
+}
+
+table.divisao td {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 2.5em;
+}
+
+table.divisao tr:nth-child(1) td:nth-child(2) {
+    border-bottom: 3px solid var(--texto);
+    border-left: 3px solid var(--texto);
+}
+
+table.divisao tr:nth-child(2) td:nth-child(2) {
+    border-left: 3px solid var(--texto);
+}
+
+table.divisao tr:nth-child(2) td:nth-child(1) {
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 22px;
+    line-height: 1.8em;
+}
+
+ul > li::marker {
+    color: var(--cor-primaria);
+}
+
+/* =========================================================
+   ELEMENTOS DE FORMULÁRIO
+   ========================================================= */
+
+form {
+    background-color: rgba(108, 92, 231, 0.06);
+    border: 1px solid var(--borda);
+    padding: 20px;
+    border-radius: var(--raio);
+}
+
+form label {
+    display: block;
+    width: fit-content;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--cor-primaria-escura);
+    background-color: rgba(108, 92, 231, 0.12);
+    padding: 4px 10px;
+    margin-top: 12px;
+    margin-bottom: 0;
+    border-radius: 999px;
+}
+
+input[type=text], input[type=number], select, input[type=date],
+input[type=datetime], input[type=email], input[type=month],
+input[type=password], input[type=range], input[type=tel],
+input[type=time], input[type=week] {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 1em;
+    margin: 8px 0;
+    display: inline-block;
+    color: var(--texto);
+    background-color: #fff;
+    border: 2px solid #e4e1f5;
+    border-radius: var(--raio-pequeno);
+    outline: none;
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+input:focus, select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+}
+
+/* Botões: base comum */
+input[type=submit], input[type=reset], input[type=button], button {
+    width: 100%;
+    font-size: 1em;
+    font-weight: 600;
+    color: #fff;
+    padding: 13px 20px;
+    margin: 6px 0;
+    border: none;
+    border-radius: var(--raio-pequeno);
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao), filter var(--transicao);
+}
+
+input[type=submit]:hover, input[type=reset]:hover,
+input[type=button]:hover, button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+input[type=submit]:active, input[type=reset]:active,
+input[type=button]:active, button:active {
+    transform: translateY(0);
+}
+
+input[type=submit] {
+    background: linear-gradient(135deg, var(--cor-destaque), #00a884);
+    box-shadow: 0 8px 20px rgba(0, 210, 168, 0.35);
+}
+
+input[type=reset] {
+    background: linear-gradient(135deg, var(--cor-alerta), #e67e22);
+    box-shadow: 0 8px 20px rgba(255, 159, 67, 0.35);
+}
+
+input[type=button], button {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+}
+
+fieldset {
+    border: 1px dashed var(--cor-primaria-clara);
+    border-radius: var(--raio-pequeno);
+    padding: 12px 16px;
+}
+
+fieldset > legend {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--cor-primaria-escura);
+    background-color: rgba(108, 92, 231, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+input[type=radio], input[type=checkbox] {
+    accent-color: var(--cor-primaria);
+}
+
+input[type=radio] + label, input[type=checkbox] + label {
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--texto);
+    background-color: transparent;
+}
+
+/* =========================================================
+   ANIMAÇÃO E RESPONSIVIDADE
+   ========================================================= */
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    header > h1 { font-size: 1.6em; }
+    main, section, article { padding: 20px; }
+    table { min-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
